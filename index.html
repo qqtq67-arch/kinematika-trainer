@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кинематика 9 класс — Интерактивная памятка</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+  }
+  .container { max-width: 1150px; margin: 0 auto; }
+  h1 {
+    color: white; text-align: center; font-size: 2.2em;
+    margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  .subtitle { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 25px; font-size: 1.1em; }
+  
+  .progress-bar {
+    background: rgba(255,255,255,0.2); border-radius: 20px;
+    height: 12px; margin-bottom: 25px; overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+    height: 100%; width: 0%; transition: width 0.5s;
+    border-radius: 20px;
+  }
+  .score-display {
+    background: white; color: #203a43; padding: 10px 20px;
+    border-radius: 25px; display: inline-block; margin-bottom: 20px;
+    font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px; justify-content: center;
+  }
+  .tab {
+    background: rgba(255,255,255,0.15); color: white;
+    padding: 10px 16px; border: none; border-radius: 20px;
+    cursor: pointer; font-size: 0.95em; transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .tab:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .tab.active { background: white; color: #203a43; font-weight: bold; }
+  
+  .section {
+    background: white; border-radius: 20px; padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3); display: none;
+    animation: fadeIn 0.5s;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  
+  h2 { color: #203a43; margin-bottom: 15px; border-bottom: 3px solid #3a7bd5; padding-bottom: 10px; }
+  h3 { color: #0f2027; margin: 20px 0 10px; }
+  h4 { color: #3a7bd5; margin: 15px 0 8px; }
+  
+  .concept-box {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    padding: 20px; border-radius: 15px; margin: 15px 0;
+    border-left: 5px solid #00acc1;
+  }
+  .concept-box strong { color: #006064; }
+  
+  .formula-box {
+    background: linear-gradient(135deg, #fff9c4, #fff59d);
+    padding: 20px; border-radius: 15px; margin: 15px 0;
+    border: 2px dashed #f9a825;
+    text-align: center;
+  }
+  .formula {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3em;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 10px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px; margin: 20px 0;
+  }
+  .flip-card {
+    background: transparent; height: 180px; perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.6s; transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+  .flip-card-front {
+    background: linear-gradient(135deg, #203a43, #2c5364);
+    color: white; font-weight: bold; font-size: 1.1em;
+  }
+  .flip-card-back {
+    background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+    color: white; transform: rotateY(180deg);
+  }
+  .flip-hint { font-size: 0.8em; opacity: 0.8; margin-top: 10px; }
+  
+  .quiz-question {
+    background: #f0f8ff; padding: 20px; border-radius: 15px;
+    margin: 15px 0; border-left: 5px solid #3a7bd5;
+  }
+  .quiz-question p { font-size: 1.05em; margin-bottom: 12px; font-weight: 500; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: white; padding: 12px 18px; border: 2px solid #e0e0e0;
+    border-radius: 10px; cursor: pointer; transition: all 0.3s;
+  }
+  .quiz-option:hover { border-color: #3a7bd5; transform: translateX(5px); }
+  .quiz-option.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .quiz-option.disabled { pointer-events: none; }
+  
+  .feedback {
+    margin-top: 10px; padding: 10px; border-radius: 8px;
+    display: none; font-weight: 500;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.3s; }
+  .feedback.success { background: #d4edda; color: #155724; }
+  .feedback.error { background: #f8d7da; color: #721c24; }
+  
+  .calculator {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    padding: 25px; border-radius: 15px; margin: 20px 0;
+  }
+  .calc-input {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-bottom: 20px;
+  }
+  .calc-input label { display: block; margin-bottom: 5px; font-weight: 500; color: #1a237e; }
+  .calc-input input, .calc-input select {
+    width: 100%; padding: 10px; border: 2px solid #90caf9;
+    border-radius: 8px; font-size: 1em; transition: border-color 0.3s;
+  }
+  .calc-input input:focus, .calc-input select:focus {
+    outline: none; border-color: #1976d2;
+  }
+  .btn {
+    background: linear-gradient(135deg, #203a43, #2c5364);
+    color: white; border: none; padding: 12px 28px;
+    border-radius: 25px; cursor: pointer; font-size: 1em;
+    font-weight: bold; transition: all 0.3s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(32,58,67,0.4); }
+  .btn-secondary { background: linear-gradient(135deg, #3a7bd5, #00d2ff); }
+  
+  .result-box {
+    background: white; padding: 20px; border-radius: 12px;
+    margin-top: 20px; border: 2px solid #3a7bd5;
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.5s; }
+  
+  .task-box {
+    background: linear-gradient(135deg, #fff9c4, #fff59d);
+    padding: 20px; border-radius: 15px; margin: 20px 0;
+    border: 2px dashed #f9a825;
+  }
+  .task-box h4 { color: #f57f17; margin-bottom: 10px; }
+  
+  .algorithm {
+    counter-reset: step; margin: 20px 0;
+  }
+  .step {
+    background: #f0f8ff; padding: 15px 20px 15px 60px;
+    border-radius: 10px; margin: 10px 0; position: relative;
+    border-left: 4px solid #3a7bd5;
+  }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 15px; top: 50%;
+    transform: translateY(-50%);
+    background: #3a7bd5; color: white;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+  }
+  
+  .graph-box {
+    background: #f5f5f5; padding: 20px; border-radius: 15px;
+    margin: 15px 0; text-align: center;
+  }
+  .graph-svg { max-width: 100%; height: auto; }
+  
+  .compare-table {
+    width: 100%; border-collapse: collapse; margin: 15px 0;
+  }
+  .compare-table th, .compare-table td {
+    border: 2px solid #3a7bd5; padding: 10px; text-align: center;
+  }
+  .compare-table th { background: #203a43; color: white; }
+  .compare-table tr:nth-child(even) { background: #e3f2fd; }
+  
+  .tip-box {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 15px 20px; border-radius: 12px; margin: 15px 0;
+    border-left: 5px solid #e53935;
+  }
+  .tip-box strong { color: #b71c1c; }
+  
+  .emoji { font-size: 1.5em; margin-right: 5px; }
+  
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5em; }
+    .section { padding: 20px; }
+    .tab { padding: 8px 12px; font-size: 0.85em; }
+    .formula { font-size: 1em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🚀 Кинематика 9 класс</h1>
+  <p class="subtitle">Интерактивная памятка: от основ до задач</p>
+  
+  <div style="text-align: center;">
+    <div class="score-display">🏆 Очки: <span id="score">0</span> | ✅ Правильно: <span id="correct">0</span> / <span id="total">0</span></div>
+  </div>
+  
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('basics')">📚 Основы</button>
+    <button class="tab" onclick="showSection('uniform')">🚶 Равномерное</button>
+    <button class="tab" onclick="showSection('rud')">🚀 РУД</button>
+    <button class="tab" onclick="showSection('fall')">🍎 Свободное падение</button>
+    <button class="tab" onclick="showSection('graphs')">📈 Графики</button>
+    <button class="tab" onclick="showSection('calc')">🧮 Калькулятор</button>
+    <button class="tab" onclick="showSection('tasks')">📝 Задачи</button>
+    <button class="tab" onclick="showSection('test')">🎯 Тест</button>
+  </div>
+
+  <!-- СЕКЦИЯ 1: ОСНОВЫ -->
+  <div class="section active" id="basics">
+    <h2>📚 Основы кинематики</h2>
+    
+    <div class="concept-box">
+      <strong>Кинематика</strong> — это раздел физики, который описывает <strong>как</strong> движутся тела, но НЕ объясняет <strong>почему</strong>. Мы не спрашиваем "какая сила его толкнула?" — мы просто описываем движение: где было тело, куда пришло, с какой скоростью.
+    </div>
+    
+    <h3>🎯 Три кита кинематики</h3>
+    
+    <div class="cards-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">📍</div>
+              <div>Система отсчёта</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>Тело отсчёта + часы + линейка</strong><br><br>
+              Чтобы сказать "тело движется", нужно сравнить его с чем-то неподвижным. Земля — для машины, поезд — для пассажира.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">🛤️</div>
+              <div>Траектория</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>Линия, по которой движется тело</strong><br><br>
+              Прямая — прямолинейное движение<br>
+              Кривая — криволинейное<br>
+              Окружность — движение по кругу
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">📏</div>
+              <div>Путь vs Перемещение</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>Путь (S)</strong> — сколько метров "намотал" (всегда ≥ 0)<br><br>
+              <strong>Перемещение (Δx)</strong> — кратчайшее расстояние от старта до финиша (может быть отрицательным!)
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">⏱️</div>
+              <div>Скорость</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>v = S/t</strong><br><br>
+              Показывает, какой путь проходит тело за единицу времени.<br>
+              Единица: м/с (в СИ)
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">📈</div>
+              <div>Ускорение</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>a = (v - v₀)/t</strong><br><br>
+              Показывает, на сколько меняется скорость за 1 секунду.<br>
+              Единица: м/с²
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div>
+              <div style="font-size: 2.5em;">🎯</div>
+              <div>Материальная точка</div>
+              <div class="flip-hint">Нажми, чтобы узнать</div>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong>Тело, размерами которого можно пренебречь</strong><br><br>
+              Земля — точка при движении вокруг Солнца, но НЕ точка при вращении вокруг своей оси!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <h3>🧠 Проверь себя!</h3>
+    <div class="quiz-question">
+      <p><strong>1.</strong> Пассажир сидит в движущемся поезде. Относительно чего он покоится?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Относительно земли</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">Относительно вагона поезда</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Относительно деревьев за окном</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>2.</strong> Турист прошёл 3 км на север, потом 4 км на восток. Чему равен путь и перемещение?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Путь = 7 км, перемещение = 7 км</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">Путь = 7 км, перемещение = 5 км</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Путь = 5 км, перемещение = 7 км</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>3.</strong> Автомобиль проехал 100 км и вернулся обратно. Чему равно перемещение?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">100 км</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">200 км</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">0 км (вернулся в начальную точку)</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 2: РАВНОМЕРНОЕ ДВИЖЕНИЕ -->
+  <div class="section" id="uniform">
+    <h2>🚶 Равномерное движение</h2>
+    
+    <div class="concept-box">
+      <strong>Равномерное движение</strong> — это движение с постоянной скоростью. Тело за каждую секунду проходит одинаковое расстояние. Ускорение = 0.
+    </div>
+    
+    <div class="formula-box">
+      <h4>Главная формула равномерного движения</h4>
+      <div class="formula">S = v · t</div>
+      <p style="margin-top: 10px;">
+        <strong>S</strong> — путь (метры)<br>
+        <strong>v</strong> — скорость (м/с)<br>
+        <strong>t</strong> — время (секунды)
+      </p>
+    </div>
+    
+    <h3>🔤 Что означает каждая буква?</h3>
+    
+    <table class="compare-table">
+      <tr><th>Величина</th><th>Обозначение</th><th>Единица СИ</th><th>Смысл</th></tr>
+      <tr><td>Путь</td><td>S</td><td>метр (м)</td><td>Сколько метров прошло тело</td></tr>
+      <tr><td>Скорость</td><td>v</td><td>м/с</td><td>Сколько метров за 1 секунду</td></tr>
+      <tr><td>Время</td><td>t</td><td>секунда (с)</td><td>Сколько секунд длилось движение</td></tr>
+    </table>
+    
+    <h3>🎯 Пример из жизни</h3>
+    <div class="task-box">
+      <h4>Задача: Машина едет 20 м/с. Какое расстояние она проедет за 5 секунд?</h4>
+      <p><strong>Решение:</strong></p>
+      <p>S = v · t = 20 · 5 = <strong>100 м</strong></p>
+      <p>Просто умножаем скорость на время! 💪</p>
+    </div>
+    
+    <h3>⚠️ Ловушка: перевод единиц!</h3>
+    <div class="tip-box">
+      <strong>Частая ошибка:</strong> скорость дана в км/ч, а время в секундах. Нужно перевести!<br><br>
+      <strong>Как перевести км/ч → м/с:</strong> раздели на 3,6<br>
+      <strong>Как перевести м/с → км/ч:</strong> умножь на 3,6<br><br>
+      Пример: 72 км/ч = 72/3,6 = <strong>20 м/с</strong> ✅
+    </div>
+    
+    <h3>🧠 Проверь себя!</h3>
+    <div class="quiz-question">
+      <p><strong>4.</strong> Велосипедист едет 5 м/с. Какое расстояние он проедет за 2 минуты?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">10 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">100 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">600 м (5 · 120 = 600)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">10 км</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>5.</strong> Поезд проехал 360 км за 4 часа. Чему равна его средняя скорость?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">90 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">90 км/ч (360/4 = 90)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">1440 км/ч</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">25 м/с</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 3: РУД -->
+  <div class="section" id="rud">
+    <h2>🚀 Равноускоренное движение (РУД)</h2>
+    
+    <div class="concept-box">
+      <strong>РУД</strong> — это движение, при котором скорость меняется одинаково за каждую секунду. Ускорение постоянно. Примеры: разгон машины, торможение, свободное падение.
+    </div>
+    
+    <h3>📋 Все формулы РУД (разберём по косточкам!)</h3>
+    
+    <div class="formula-box">
+      <h4>Формула 1: Скорость</h4>
+      <div class="formula">v = v₀ + a·t</div>
+      <p style="margin-top: 10px; text-align: left;">
+        <strong>v</strong> — конечная скорость (м/с)<br>
+        <strong>v₀</strong> — начальная скорость (м/с)<br>
+        <strong>a</strong> — ускорение (м/с²)<br>
+        <strong>t</strong> — время (с)<br><br>
+        💡 <em>Смысл: "Скорость сейчас = скорость раньше + то, насколько она изменилась"</em>
+      </p>
+    </div>
+    
+    <div class="formula-box">
+      <h4>Формула 2: Перемещение</h4>
+      <div class="formula">S = v₀·t + (a·t²)/2</div>
+      <p style="margin-top: 10px; text-align: left;">
+        <strong>S</strong> — перемещение (м)<br>
+        Первая часть (v₀·t) — путь, если бы не было ускорения<br>
+        Вторая часть (at²/2) — "добавка" из-за разгона<br><br>
+        💡 <em>Если тело стартует с места (v₀ = 0): S = at²/2</em>
+      </p>
+    </div>
+    
+    <div class="formula-box">
+      <h4>Формула 3: Без времени (самая удобная!)</h4>
+      <div class="formula">v² = v₀² + 2·a·S</div>
+      <p style="margin-top: 10px; text-align: left;">
+        Используется, когда в задаче <strong>нет времени</strong> и находить его не нужно.<br><br>
+        💡 <em>Если тело останавливается (v = 0): S = v₀²/(2a)</em>
+      </p>
+    </div>
+    
+    <div class="formula-box">
+      <h4>Формула 4: Координата</h4>
+      <div class="formula">x = x₀ + v₀·t + (a·t²)/2</div>
+      <p style="margin-top: 10px; text-align: left;">
+        <strong>x</strong> — где тело сейчас<br>
+        <strong>x₀</strong> — где тело было в начале<br><br>
+        💡 <em>Это та же формула пути, но с учётом начального положения</em>
+      </p>
+    </div>
+    
+    <h3>🎯 Разбор примера №1</h3>
+    <div class="task-box">
+      <h4>Задача: Машина стартует с места и разгоняется с ускорением 2 м/с². Какую скорость она наберёт через 5 секунд? Какой путь проедет?</h4>
+      <p><strong>Дано:</strong> v₀ = 0, a = 2 м/с², t = 5 с</p>
+      <p><strong>Найти:</strong> v — ?, S — ?</p>
+      <p><strong>Решение:</strong></p>
+      <p>1) Скорость: v = v₀ + at = 0 + 2·5 = <strong>10 м/с</strong></p>
+      <p>2) Путь: S = v₀t + at²/2 = 0 + 2·25/2 = <strong>25 м</strong></p>
+    </div>
+    
+    <h3>🎯 Разбор примера №2 (торможение)</h3>
+    <div class="task-box">
+      <h4>Задача: Машина едет 20 м/с и тормозит с ускорением -4 м/с². Через сколько секунд она остановится? Какой тормозной путь?</h4>
+      <p><strong>Дано:</strong> v₀ = 20 м/с, a = -4 м/с², v = 0</p>
+      <p><strong>Решение:</strong></p>
+      <p>1) Время: t = (v - v₀)/a = (0 - 20)/(-4) = <strong>5 с</strong></p>
+      <p>2) Путь: S = v₀²/(2|a|) = 400/8 = <strong>50 м</strong></p>
+    </div>
+    
+    <h3>⚠️ Типичные ошибки</h3>
+    <div class="tip-box">
+      <strong>1.</strong> Забыли, что при торможении ускорение <strong>отрицательное</strong>!<br>
+      <strong>2.</strong> Не перевели км/ч в м/с (дели на 3,6!)<br>
+      <strong>3.</strong> Перепутали путь и перемещение<br>
+      <strong>4.</strong> Забыли, что при старте с места v₀ = 0<br>
+      <strong>5.</strong> Подставили время в минутах, не переведя в секунды
+    </div>
+    
+    <h3>🧠 Проверь себя!</h3>
+    <div class="quiz-question">
+      <p><strong>6.</strong> Тело стартует с места с ускорением 3 м/с². Какую скорость оно наберёт через 4 с?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">7 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">12 м/с (v = 0 + 3·4 = 12)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">24 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">0,75 м/с</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>7.</strong> Автомобиль тормозит с ускорением -2 м/с². Начальная скорость 10 м/с. Тормозной путь равен:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">10 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">25 м (S = 100/4 = 25)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">50 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">5 м</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 4: СВОБОДНОЕ ПАДЕНИЕ -->
+  <div class="section" id="fall">
+    <h2>🍎 Свободное падение</h2>
+    
+    <div class="concept-box">
+      <strong>Свободное падение</strong> — это движение тела под действием только силы тяжести (без сопротивления воздуха). Ускорение всегда равно <strong>g ≈ 9,8 м/с²</strong> (в задачах часто берут 10 м/с²).
+    </div>
+    
+    <h3>🔑 Главное правило</h3>
+    <div class="concept-box">
+      Все формулы РУД работают и здесь! Просто замени <strong>a</strong> на <strong>g</strong>, а <strong>S</strong> на <strong>h</strong> (высоту).
+    </div>
+    
+    <div class="formula-box">
+      <h4>Формулы свободного падения</h4>
+      <div class="formula">v = g·t</div>
+      <div class="formula">h = g·t²/2</div>
+      <div class="formula">v² = 2·g·h</div>
+      <p style="margin-top: 10px;">
+        <strong>g ≈ 9,8 м/с²</strong> (или 10 для простоты)<br>
+        <strong>h</strong> — высота (м)<br>
+        <strong>t</strong> — время падения (с)<br>
+        <strong>v</strong> — скорость в момент падения (м/с)
+      </p>
+    </div>
+    
+    <h3>🎯 Разбор примера</h3>
+    <div class="task-box">
+      <h4>Задача: Яблоко падает с дерева высотой 5 м. Сколько времени оно будет падать? С какой скоростью ударится о землю? (g = 10 м/с²)</h4>
+      <p><strong>Дано:</strong> h = 5 м, g = 10 м/с², v₀ = 0</p>
+      <p><strong>Решение:</strong></p>
+      <p>1) Время: h = gt²/2 → t = √(2h/g) = √(10/10) = <strong>1 с</strong></p>
+      <p>2) Скорость: v = gt = 10·1 = <strong>10 м/с</strong></p>
+      <p>Или через другую формулу: v = √(2gh) = √(100) = 10 м/с ✅</p>
+    </div>
+    
+    <h3>⚠️ Важные нюансы</h3>
+    <div class="tip-box">
+      <strong>1.</strong> Масса тела НЕ влияет на время падения! Перо и молоток в вакууме падают одинаково.<br>
+      <strong>2.</strong> Если тело бросили ВВЕРХ — в верхней точке скорость = 0, затем оно падает обратно.<br>
+      <strong>3.</strong> При броске вверх: время подъёма = времени падения.
+    </div>
+    
+    <h3>🎯 Задача с броском вверх</h3>
+    <div class="task-box">
+      <h4>Задача: Мяч бросили вертикально вверх со скоростью 20 м/с. На какую высоту он поднимется? (g = 10 м/с²)</h4>
+      <p><strong>Решение:</strong></p>
+      <p>В верхней точке v = 0. Используем формулу без времени:</p>
+      <p>0 = v₀² - 2gh → h = v₀²/(2g) = 400/20 = <strong>20 м</strong></p>
+    </div>
+    
+    <h3>🧠 Проверь себя!</h3>
+    <div class="quiz-question">
+      <p><strong>8.</strong> Камень падает с высоты 20 м. Время падения (g = 10 м/с²):</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">1 с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">2 с (t = √(40/10) = 2)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">4 с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">20 с</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>9.</strong> Тело бросили вверх со скоростью 30 м/с. Максимальная высота (g = 10 м/с²):</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">30 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">45 м (h = 900/20 = 45)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">90 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">15 м</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 5: ГРАФИКИ -->
+  <div class="section" id="graphs">
+    <h2>📈 Графики движения</h2>
+    
+    <div class="concept-box">
+      Графики — это "язык" кинематики. Умея их читать, ты сможешь решать задачи без формул!
+    </div>
+    
+    <h3>📊 График скорости v(t) при равномерном движении</h3>
+    <div class="graph-box">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <line x1="30" y1="170" x2="280" y2="170" stroke="black" stroke-width="2"/>
+        <line x1="30" y1="170" x2="30" y2="20" stroke="black" stroke-width="2"/>
+        <line x1="30" y1="80" x2="280" y2="80" stroke="#3a7bd5" stroke-width="3"/>
+        <text x="150" y="195" font-size="14" text-anchor="middle">t (с)</text>
+        <text x="15" y="100" font-size="14" text-anchor="middle" transform="rotate(-90 15 100)">v (м/с)</text>
+        <text x="150" y="70" font-size="14" text-anchor="middle" fill="#3a7bd5">v = const</text>
+      </svg>
+      <p><strong>Горизонтальная прямая</strong> = скорость не меняется = равномерное движение</p>
+      <p>📏 <strong>Площадь под графиком = путь!</strong> (прямоугольник: S = v·t)</p>
+    </div>
+    
+    <h3>📊 График скорости v(t) при РУД</h3>
+    <div class="graph-box">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <line x1="30" y1="170" x2="280" y2="170" stroke="black" stroke-width="2"/>
+        <line x1="30" y1="170" x2="30" y2="20" stroke="black" stroke-width="2"/>
+        <line x1="30" y1="150" x2="270" y2="40" stroke="#e53935" stroke-width="3"/>
+        <text x="150" y="195" font-size="14" text-anchor="middle">t (с)</text>
+        <text x="15" y="100" font-size="14" text-anchor="middle" transform="rotate(-90 15 100)">v (м/с)</text>
+        <text x="200" y="60" font-size="14" fill="#e53935">v растёт</text>
+      </svg>
+      <p><strong>Наклонная прямая</strong> = скорость меняется = РУД</p>
+      <p>📐 <strong>Наклон прямой = ускорение a</strong> (чем круче — тем больше a)</p>
+      <p>📏 <strong>Площадь под графиком = путь</strong> (трапеция или треугольник)</p>
+    </div>
+    
+    <h3>📊 График координаты x(t)</h3>
+    <div class="graph-box">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <line x1="30" y1="170" x2="280" y2="170" stroke="black" stroke-width="2"/>
+        <line x1="30" y1="170" x2="30" y2="20" stroke="black" stroke-width="2"/>
+        <path d="M 30 150 Q 150 140 270 40" stroke="#4caf50" stroke-width="3" fill="none"/>
+        <text x="150" y="195" font-size="14" text-anchor="middle">t (с)</text>
+        <text x="15" y="100" font-size="14" text-anchor="middle" transform="rotate(-90 15 100)">x (м)</text>
+        <text x="200" y="60" font-size="14" fill="#4caf50">x(t) — парабола</text>
+      </svg>
+      <p><strong>Парабола</strong> = РУД (из-за t² в формуле)</p>
+      <p>📐 <strong>Наклон касательной = мгновенная скорость</strong></p>
+    </div>
+    
+    <h3>🎯 Как читать графики — алгоритм</h3>
+    <div class="algorithm">
+      <div class="step">Определи, что изображено: v(t), x(t) или a(t)</div>
+      <div class="step">Найди начальные значения (где график начинается)</div>
+      <div class="step">Определи характер движения: прямая горизонтальная = равномерно, наклонная = РУД</div>
+      <div class="step">Площадь под графиком v(t) = путь</div>
+      <div class="step">Наклон графика x(t) = скорость, наклон v(t) = ускорение</div>
+    </div>
+    
+    <h3>🧠 Проверь себя!</h3>
+    <div class="quiz-question">
+      <p><strong>10.</strong> На графике v(t) — горизонтальная прямая на уровне 5 м/с. Это движение:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Равноускоренное с a = 5 м/с²</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">Равномерное со скоростью 5 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Тело покоится</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Торможение</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>11.</strong> На графике v(t) прямая идёт от (0, 0) до (4, 12). Ускорение равно:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">12 м/с²</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">3 м/с² (a = 12/4 = 3)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">48 м/с²</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">0,33 м/с²</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 6: КАЛЬКУЛЯТОР -->
+  <div class="section" id="calc">
+    <h2>🧮 Калькулятор задач по кинематике</h2>
+    
+    <div class="calculator">
+      <h3>📐 Калькулятор РУД</h3>
+      <div class="calc-input">
+        <div>
+          <label>Начальная скорость v₀ (м/с):</label>
+          <input type="number" id="v0" value="0" step="0.1">
+        </div>
+        <div>
+          <label>Ускорение a (м/с²):</label>
+          <input type="number" id="a" value="2" step="0.1">
+        </div>
+        <div>
+          <label>Время t (с):</label>
+          <input type="number" id="t" value="5" step="0.1">
+        </div>
+      </div>
+      <button class="btn" onclick="calcRUD()">🚀 Рассчитать</button>
+      
+      <div class="result-box" id="rudResult">
+        <h4>📊 Результаты:</h4>
+        <div id="rudOutput"></div>
+      </div>
+    </div>
+    
+    <div class="calculator">
+      <h3>🍎 Калькулятор свободного падения</h3>
+      <div class="calc-input">
+        <div>
+          <label>Высота h (м):</label>
+          <input type="number" id="h" value="20" step="0.1">
+        </div>
+        <div>
+          <label>Ускорение g (м/с²):</label>
+          <input type="number" id="g" value="9.8" step="0.1">
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="calcFall()">🍎 Рассчитать падение</button>
+      
+      <div class="result-box" id="fallResult">
+        <h4>📊 Результаты:</h4>
+        <div id="fallOutput"></div>
+      </div>
+    </div>
+    
+    <div class="calculator">
+      <h3>🚗 Калькулятор тормозного пути</h3>
+      <div class="calc-input">
+        <div>
+          <label>Начальная скорость v₀ (м/с):</label>
+          <input type="number" id="v0brake" value="20" step="0.1">
+        </div>
+        <div>
+          <label>Ускорение торможения a (м/с², положительное):</label>
+          <input type="number" id="abrake" value="4" step="0.1">
+        </div>
+      </div>
+      <button class="btn" onclick="calcBrake()">🛑 Рассчитать торможение</button>
+      
+      <div class="result-box" id="brakeResult">
+        <h4>📊 Результаты:</h4>
+        <div id="brakeOutput"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 7: ЗАДАЧИ -->
+  <div class="section" id="tasks">
+    <h2>📝 Разбор задач по кинематике</h2>
+    
+    <h3>🎯 Универсальный алгоритм решения</h3>
+    <div class="algorithm">
+      <div class="step">Прочитай условие, выпиши "Дано" и "Найти"</div>
+      <div class="step">Переведи все величины в СИ (км/ч → м/с, минуты → секунды)</div>
+      <div class="step">Определи тип движения: равномерное или РУД?</div>
+      <div class="step">Выбери нужную формулу</div>
+      <div class="step">Подставь числа и посчитай</div>
+      <div class="step">Проверь размерность и смысл ответа</div>
+    </div>
+    
+    <div class="task-box">
+      <h4>📌 Задача 1: Разгон автомобиля</h4>
+      <p><strong>Условие:</strong> Автомобиль стартует с места и за 10 секунд разгоняется до 72 км/ч. Найди ускорение и путь.</p>
+      <button class="btn" onclick="toggleSolution('sol1')" style="margin-top: 10px;">💡 Показать решение</button>
+      <div id="sol1" style="display: none; margin-top: 15px;">
+        <p><strong>Решение:</strong></p>
+        <p>1) Переводим: 72 км/ч = 72/3,6 = <strong>20 м/с</strong></p>
+        <p>2) Дано: v₀ = 0, v = 20 м/с, t = 10 с</p>
+        <p>3) Ускорение: a = (v - v₀)/t = 20/10 = <strong>2 м/с²</strong></p>
+        <p>4) Путь: S = v₀t + at²/2 = 0 + 2·100/2 = <strong>100 м</strong></p>
+        <p><strong>Ответ:</strong> a = 2 м/с², S = 100 м</p>
+      </div>
+    </div>
+    
+    <div class="task-box">
+      <h4>📌 Задача 2: Торможение поезда</h4>
+      <p><strong>Условие:</strong> Поезд движется со скоростью 54 км/ч и начинает тормозить с ускорением 0,5 м/с². Найди время и путь до остановки.</p>
+      <button class="btn" onclick="toggleSolution('sol2')" style="margin-top: 10px;">💡 Показать решение</button>
+      <div id="sol2" style="display: none; margin-top: 15px;">
+        <p><strong>Решение:</strong></p>
+        <p>1) Переводим: 54 км/ч = 54/3,6 = <strong>15 м/с</strong></p>
+        <p>2) Дано: v₀ = 15 м/с, a = -0,5 м/с², v = 0</p>
+        <p>3) Время: t = (0 - 15)/(-0,5) = <strong>30 с</strong></p>
+        <p>4) Путь: S = v₀²/(2|a|) = 225/1 = <strong>225 м</strong></p>
+        <p><strong>Ответ:</strong> t = 30 с, S = 225 м</p>
+      </div>
+    </div>
+    
+    <div class="task-box">
+      <h4>📌 Задача 3: Свободное падение</h4>
+      <p><strong>Условие:</strong> С какой высоты упал камень, если он падал 3 секунды? (g = 10 м/с²)</p>
+      <button class="btn" onclick="toggleSolution('sol3')" style="margin-top: 10px;">💡 Показать решение</button>
+      <div id="sol3" style="display: none; margin-top: 15px;">
+        <p><strong>Решение:</strong></p>
+        <p>Дано: t = 3 с, g = 10 м/с², v₀ = 0</p>
+        <p>h = gt²/2 = 10·9/2 = <strong>45 м</strong></p>
+        <p>Скорость в момент удара: v = gt = 10·3 = <strong>30 м/с</strong></p>
+        <p><strong>Ответ:</strong> h = 45 м, v = 30 м/с</p>
+      </div>
+    </div>
+    
+    <div class="task-box">
+      <h4>📌 Задача 4: Бросок вверх</h4>
+      <p><strong>Условие:</strong> Мяч бросили вертикально вверх со скоростью 25 м/с. Через сколько секунд он достигнет максимальной высоты? (g = 10 м/с²)</p>
+      <button class="btn" onclick="toggleSolution('sol4')" style="margin-top: 10px;">💡 Показать решение</button>
+      <div id="sol4" style="display: none; margin-top: 15px;">
+        <p><strong>Решение:</strong></p>
+        <p>В верхней точке v = 0</p>
+        <p>t = (v - v₀)/(-g) = (0 - 25)/(-10) = <strong>2,5 с</strong></p>
+        <p>Максимальная высота: h = v₀²/(2g) = 625/20 = <strong>31,25 м</strong></p>
+        <p><strong>Ответ:</strong> t = 2,5 с, h = 31,25 м</p>
+      </div>
+    </div>
+    
+    <div class="task-box">
+      <h4>📌 Задача 5: Движение по графику</h4>
+      <p><strong>Условие:</strong> На графике v(t) прямая идёт от точки (0, 10) до точки (5, 0). Найди ускорение и путь.</p>
+      <button class="btn" onclick="toggleSolution('sol5')" style="margin-top: 10px;">💡 Показать решение</button>
+      <div id="sol5" style="display: none; margin-top: 15px;">
+        <p><strong>Решение:</strong></p>
+        <p>Дано: v₀ = 10 м/с, v = 0, t = 5 с</p>
+        <p>a = (0 - 10)/5 = <strong>-2 м/с²</strong> (торможение)</p>
+        <p>S = v₀t + at²/2 = 10·5 + (-2)·25/2 = 50 - 25 = <strong>25 м</strong></p>
+        <p>Или через площадь треугольника: S = 10·5/2 = 25 м ✅</p>
+        <p><strong>Ответ:</strong> a = -2 м/с², S = 25 м</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 8: ТЕСТ -->
+  <div class="section" id="test">
+    <h2>🎯 Итоговый тест по кинематике</h2>
+    
+    <div class="quiz-question">
+      <p><strong>12.</strong> Единица измерения ускорения в СИ:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">м/с²</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">км/ч</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Н</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>13.</strong> Тело движется равномерно со скоростью 10 м/с. За 3 секунды оно пройдёт:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">3,3 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">30 м (S = 10·3 = 30)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">13 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">100 м</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>14.</strong> 36 км/ч — это сколько м/с?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">36 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">18 м/с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">10 м/с (36/3,6 = 10)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">3,6 м/с</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>15.</strong> Тело свободно падает с высоты 80 м. Время падения (g = 10 м/с²):</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">2 с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">4 с (t = √(160/10) = 4)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">8 с</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">16 с</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>16.</strong> Автомобиль тормозит с ускорением -3 м/с². Начальная скорость 15 м/с. Тормозной путь:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">15 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">37,5 м (S = 225/6 = 37,5)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">75 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">5 м</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>17.</strong> На графике v(t) наклонная прямая идёт вверх. Это означает:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Тело движется равномерно</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">Тело разгоняется (РУД)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Тело тормозит</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">Тело покоится</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div class="quiz-question">
+      <p><strong>18.</strong> Мяч бросили вверх со скоростью 20 м/с. Максимальная высота (g = 10 м/с²):</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false)">10 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true)">20 м (h = 400/20 = 20)</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">40 м</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false)">200 м</div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="btn" onclick="resetAll()">🔄 Начать заново</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let score = 0, correct = 0, total = 0;
+  const totalQuestions = 18;
+  
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  
+  function checkAnswer(el, isCorrect) {
+    const question = el.closest('.quiz-question');
+    if (question.dataset.answered) return;
+    question.dataset.answered = 'true';
+    
+    const options = question.querySelectorAll('.quiz-option');
+    options.forEach(o => o.classList.add('disabled'));
+    
+    const feedback = question.querySelector('.feedback');
+    
+    if (isCorrect) {
+      el.classList.add('correct');
+      feedback.textContent = '✅ Правильно! Молодец!';
+      feedback.className = 'feedback show success';
+      score += 10;
+      correct++;
+    } else {
+      el.classList.add('wrong');
+      options.forEach(o => {
+        if (o.onclick.toString().includes('true')) o.classList.add('correct');
+      });
+      feedback.textContent = '❌ Неправильно. Посмотри правильный ответ выше.';
+      feedback.className = 'feedback show error';
+    }
+    total++;
+    updateScore();
+  }
+  
+  function updateScore() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('correct').textContent = correct;
+    document.getElementById('total').textContent = total;
+    document.getElementById('progress').style.width = (total/totalQuestions*100) + '%';
+  }
+  
+  function calcRUD() {
+    const v0 = parseFloat(document.getElementById('v0').value);
+    const a = parseFloat(document.getElementById('a').value);
+    const t = parseFloat(document.getElementById('t').value);
+    
+    const v = v0 + a*t;
+    const S = v0*t + (a*t*t)/2;
+    
+    document.getElementById('rudOutput').innerHTML = `
+      <div class="formula">v = v₀ + a·t = ${v0} + ${a}·${t} = <strong>${v.toFixed(2)} м/с</strong></div>
+      <div class="formula">S = v₀·t + (a·t²)/2 = ${v0}·${t} + (${a}·${t}²)/2 = <strong>${S.toFixed(2)} м</strong></div>
+      <p style="margin-top: 10px;">📌 Конечная скорость: <strong>${v.toFixed(2)} м/с</strong></p>
+      <p>📌 Пройденный путь: <strong>${S.toFixed(2)} м</strong></p>
+    `;
+    document.getElementById('rudResult').classList.add('show');
+  }
+  
+  function calcFall() {
+    const h = parseFloat(document.getElementById('h').value);
+    const g = parseFloat(document.getElementById('g').value);
+    
+    const t = Math.sqrt(2*h/g);
+    const v = g*t;
+    
+    document.getElementById('fallOutput').innerHTML = `
+      <div class="formula">t = √(2h/g) = √(${2*h}/${g}) = <strong>${t.toFixed(2)} с</strong></div>
+      <div class="formula">v = g·t = ${g}·${t.toFixed(2)} = <strong>${v.toFixed(2)} м/с</strong></div>
+      <p style="margin-top: 10px;">📌 Время падения: <strong>${t.toFixed(2)} с</strong></p>
+      <p>📌 Скорость при ударе: <strong>${v.toFixed(2)} м/с</strong></p>
+    `;
+    document.getElementById('fallResult').classList.add('show');
+  }
+  
+  function calcBrake() {
+    const v0 = parseFloat(document.getElementById('v0brake').value);
+    const a = parseFloat(document.getElementById('abrake').value);
+    
+    const t = v0/a;
+    const S = (v0*v0)/(2*a);
+    
+    document.getElementById('brakeOutput').innerHTML = `
+      <div class="formula">t = v₀/a = ${v0}/${a} = <strong>${t.toFixed(2)} с</strong></div>
+      <div class="formula">S = v₀²/(2a) = ${v0*v0}/${2*a} = <strong>${S.toFixed(2)} м</strong></div>
+      <p style="margin-top: 10px;">📌 Время торможения: <strong>${t.toFixed(2)} с</strong></p>
+      <p>📌 Тормозной путь: <strong>${S.toFixed(2)} м</strong></p>
+    `;
+    document.getElementById('brakeResult').classList.add('show');
+  }
+  
+  function toggleSolution(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+  
+  function resetAll() {
+    score = 0; correct = 0; total = 0;
+    updateScore();
+    document.querySelectorAll('.quiz-question').forEach(q => {
+      delete q.dataset.answered;
+      q.querySelectorAll('.quiz-option').forEach(o => {
+        o.classList.remove('correct', 'wrong', 'disabled');
+      });
+      q.querySelector('.feedback').classList.remove('show');
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>
